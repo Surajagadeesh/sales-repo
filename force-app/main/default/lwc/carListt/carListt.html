@@ -1,0 +1,15 @@
+<template>
+    <lightning-layout multiple-rows>
+        <template for:each={cars} for:item="car">
+            <lightning-layout-item key={car.Id} size="3" class="slds-p-around_small">
+                <div class="car-tile">
+                    <img src={car.Image_URL__c} alt={car.Name} class="car-image"/>
+                    <h2>{car.Name}</h2>
+                    <p>{car.Brand__c} - {car.Year__c}</p>
+                    <p>₹ {car.Price__c}</p>
+                    <lightning-button label="Add to Cart" onclick={handleAddToCart} data-id={car.Id}></lightning-button>
+                </div>
+            </lightning-layout-item>
+        </template>
+    </lightning-layout>
+</template>

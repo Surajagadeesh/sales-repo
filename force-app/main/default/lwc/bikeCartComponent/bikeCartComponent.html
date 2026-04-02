@@ -1,0 +1,30 @@
+<template>
+    <lightning-card title="Your Cart" icon-name="standard:cart">
+        <template if:true={cartItems.length}>
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                <thead>
+                    <tr>
+                        <th>Bike</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={cartItems} for:item="item">
+                        <tr key={item.cartItemId}>
+                            <td>{item.bikeName}</td>
+                            <td>{item.quantity}</td>
+                            <td>₹{item.price}</td>
+                            <td>₹{item.subtotal}</td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+            <lightning-button variant="brand" label="Checkout" onclick={handleCheckout}></lightning-button>
+        </template>
+        <template if:false={cartItems.length}>
+            <p class="slds-p-around_medium">Your cart is empty</p>
+        </template>
+    </lightning-card>
+</template>

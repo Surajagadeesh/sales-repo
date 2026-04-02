@@ -1,0 +1,9 @@
+<apex:page standardController="BikeOrder__c" renderAs="pdf">
+    <apex:pageBlock title="Bike Order Invoice">
+        <apex:pageBlockSection >
+            <p><b>Order Id:</b> {!BikeOrder__c.Name}</p>
+            <p><b>Status:</b> {!BikeOrder__c.Status_Bike__c}</p>
+            <p><b>Total:</b> ₹{!BikeOrder__c.Total_Amount_Bike__c}</p>
+        </apex:pageBlockSection>
+    </apex:pageBlock>
+</apex:page>

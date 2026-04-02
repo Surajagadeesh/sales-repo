@@ -1,0 +1,58 @@
+<template>
+    <lightning-card title="Bike Shop">
+        <!-- Bikes Section -->
+        <h2>Available Bikes</h2>
+        <div class="bike-list">
+            <template if:true={bikes}>
+                <template for:each={bikes} for:item="bike">
+                    <div key={bike.Id} class="bike-item">
+                        <img src={bike.Image_URL_Bike__c} alt={bike.Name} class="bike-image"/>
+                        <h3>{bike.Name}</h3>
+                        <p>Brand: {bike.Brand_Bike__c}</p>
+                        <p>Model: {bike.Model_Bike__c}</p>
+                        <p>Price: ${bike.Price_Bike__c}</p>
+                        <lightning-input type="number" label="Qty" min="1" value="1" data-id={bike.Id} onchange={handleQtyChange}></lightning-input>
+                        <lightning-button label="Add to Cart" variant="brand" data-id={bike.Id} onclick={handleAddToCart}></lightning-button>
+                    </div>
+                </template>
+            </template>
+            <template if:true={isLoadingBikes}>
+                <p>Loading bikes...</p>
+            </template>
+        </div>
+
+        <!-- Cart Section -->
+        <h2>Your Cart</h2>
+        <div class="cart-section">
+            <template if:true={cartItemsWithTotal.length}>
+                <template for:each={cartItemsWithTotal} for:item="item">
+                    <div key={item.Id} class="cart-item">
+                        <p>{item.Bike__r.Name} x </p>
+                        <lightning-input type="number" min="1" value={item.Quantity_Bike__c} data-id={item.Id} onchange={handleCartQtyChange}></lightning-input>
+                        <p>= ${item.totalPrice}</p>
+                    </div>
+                </template>
+                <p class="total">Total: ${totalAmount}</p>
+                <lightning-button label="Checkout" variant="success" onclick={handleCheckout}></lightning-button>
+            </template>
+            <template if:true={cartEmpty}>
+                <p>Your cart is empty.</p>
+            </template>
+        </div>
+
+        <!-- Orders Section -->
+        <h2>Your Orders</h2>
+        <div class="orders-section">
+            <template if:true={orders.length}>
+                <template for:each={orders} for:item="order">
+                    <div key={order.Id} class="order-item">
+                        <p>Order #{order.Id} - Total: ${order.Total_Amount_Bike__c} - Status: {order.Status_Bike__c}</p>
+                    </div>
+                </template>
+            </template>
+            <template if:true={ordersEmpty}>
+                <p>You have no orders yet.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

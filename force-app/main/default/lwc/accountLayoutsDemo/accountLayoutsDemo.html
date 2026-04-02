@@ -1,0 +1,30 @@
+<template>
+    <lightning-card title="Account Layout Demo" icon-name="standard:account">
+        <div class="slds-p-around_medium">
+            
+            <!-- Compact Layout -->
+            <lightning-layout multiple-rows>
+                <lightning-layout-item size="12">
+                    <h3 class="slds-text-heading_small">🔹 Compact Layout (Only Selected Fields)</h3>
+                    <p><b>Name:</b> {compactName}</p>
+                    <p><b>Phone:</b> {compactPhone}</p>
+                </lightning-layout-item>
+            </lightning-layout>
+
+            <hr />
+
+            <!-- Full Layout -->
+            <lightning-layout multiple-rows>
+                <lightning-layout-item size="12">
+                    <h3 class="slds-text-heading_small">🔹 Full Layout (All Page Layout Fields)</h3>
+                    <p><b>Name:</b> {fullName}</p>
+                    <p><b>Phone:</b> {fullPhone}</p>
+                    <p><b>Industry:</b> {fullIndustry}</p>
+                    <p><b>Annual Revenue:</b> {fullRevenue}</p>
+                    <p><b>Website:</b> {fullWebsite}</p>
+                </lightning-layout-item>
+            </lightning-layout>
+
+        </div>
+    </lightning-card>
+</template>

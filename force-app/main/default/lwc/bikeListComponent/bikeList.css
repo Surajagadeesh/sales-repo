@@ -1,0 +1,9 @@
+.bike-img {
+    max-height: 150px;
+    cursor: pointer;
+}
+.bike-img-large {
+    max-height: 300px;
+    display: block;
+    margin: auto;
+}

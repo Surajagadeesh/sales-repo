@@ -1,0 +1,10 @@
+<template>
+  <lightning-input placeholder="Search cars..." onchange={handleSearch}></lightning-input>
+  <div class="slds-grid slds-wrap">
+    <template for:each={cars} for:item="car">
+      <div key={car.Id} class="slds-col slds-size_1-of-3 slds-p-around_small">
+        <c-car-card car={car} onaddtocart={handleAddToCart}></c-car-card>
+      </div>
+    </template>
+  </div>
+</template>

@@ -1,0 +1,13 @@
+<template>
+    <lightning-card title="Currency Converter">
+        <div class="slds-m-around_medium">
+            <lightning-input label="Base Currency" value={baseCurrency} onchange={handleBaseChange}></lightning-input>
+            <lightning-input label="Target Currency" value={targetCurrency} onchange={handleTargetChange}></lightning-input>
+            <lightning-button label="Get Rate" onclick={getRate}></lightning-button>
+
+            <template if:true={rate}>
+                <p>Exchange Rate: 1 {baseCurrency} = {rate} {targetCurrency}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,8 @@
+<template>
+    <div class="car-tile">
+        <img src={car.Image_URL__c} alt={car.Name} />
+        <h3>{car.Name}</h3>
+        <p>Price: {car.Price__c}</p>
+        <button onclick={handleAdd}>Add to Cart</button>
+    </div>
+</template>

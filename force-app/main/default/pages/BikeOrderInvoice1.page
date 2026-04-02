@@ -1,0 +1,52 @@
+<apex:page standardController="BikeOrder__c" extensions="BikeOrderInvoice1Controller" renderAs="pdf" applyBodyTag="false" showHeader="false">
+    <html>
+        <head>
+            <style>
+                body { font-family: Arial, sans-serif; font-size: 12px; }
+                .header { text-align: center; font-size: 18px; font-weight: bold; margin-bottom: 20px; }
+                .section { margin-bottom: 15px; }
+                table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+                th, td { border: 1px solid #333; padding: 6px; text-align: left; }
+                th { background-color: #f2f2f2; }
+                .total { font-weight: bold; text-align: right; }
+            </style>
+        </head>
+        <body>
+            <div class="header">Bike Shop - Invoice</div>
+            
+            <div class="section">
+                <strong>Order ID:</strong> {!BikeOrder__c.Name} <br/>
+                <strong>Status:</strong> {!BikeOrder__c.Status_Bike__c} <br/>
+                <strong>Total Amount:</strong> ₹ {!BikeOrder__c.Total_Amount_Bike__c}
+            </div>
+
+            <div class="section">
+                <strong>Customer:</strong> {!customerName} <br/>
+                <strong>Email:</strong> {!customerEmail}
+            </div>
+
+            <div class="section">
+                <table>
+                    <tr>
+                        <th>Bike Name</th>
+                        <th>Quantity</th>
+                        <th>Price (₹)</th>
+                        <th>Subtotal (₹)</th>
+                    </tr>
+                    <apex:repeat value="{!orderItems}" var="item">
+                        <tr>
+                            <td>{!item.Bike__r.Name}</td>
+                            <td>{!item.Quantity_Bike__c}</td>
+                            <td>{!item.Price_Bike__c}</td>
+                            <td>{!item.Price_Bike__c * item.Quantity_Bike__c}</td>
+                        </tr>
+                    </apex:repeat>
+                </table>
+            </div>
+
+            <div class="section total">
+                Grand Total: ₹ {!BikeOrder__c.Total_Amount_Bike__c}
+            </div>
+        </body>
+    </html>
+</apex:page>

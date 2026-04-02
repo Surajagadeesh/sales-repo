@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title="Account with Contacts (LDS)">
+        <template if:true={account}>
+            <p class="slds-p-around_small">
+                <strong>Account:</strong> {account.fields.Name.value}<br/>
+                <strong>Phone:</strong> {account.fields.Phone.value}
+            </p>
+        </template>
+
+        <lightning-datatable
+            key-field="Id"
+            data={contacts}
+            columns={columns}>
+        </lightning-datatable>
+    </lightning-card>
+</template>

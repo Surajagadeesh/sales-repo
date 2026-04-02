@@ -1,0 +1,85 @@
+<template>
+    <lightning-card title="Notification Records">
+
+        <!-- 🔷 Filters Row -->
+        <div class="slds-grid slds-gutters slds-m-bottom_medium">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                <lightning-button label="Today" onclick={handleToday}></lightning-button>
+                <lightning-button class="slds-m-left_x-small" label="Last 7 Days" onclick={handleLast7}></lightning-button>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                <lightning-combobox
+                    name="groupFilter"
+                    label="Group"
+                    value={selectedGroup}
+                    placeholder="All Groups"
+                    options={groupOptions}
+                    onchange={handleGroupChange}>
+                </lightning-combobox>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                <lightning-combobox
+                    name="sourceFilter"
+                    label="Source"
+                    value={selectedSource}
+                    placeholder="All Sources"
+                    options={sourceOptions}
+                    onchange={handleSourceChange}>
+                </lightning-combobox>
+            </div>
+        </div>
+
+        <!-- 🔷 Status Buttons -->
+        <div class="slds-m-bottom_small">
+            <lightning-button
+                variant={successButtonVariant}
+                label={successButtonLabel}
+                onclick={handleFilterSuccess}>
+            </lightning-button>
+            <lightning-button
+                class="slds-m-left_x-small"
+                variant={failureButtonVariant}
+                label={failureButtonLabel}
+                onclick={handleFilterFailure}>
+            </lightning-button>
+            <lightning-button
+                class="slds-m-left_x-small"
+                variant={allButtonVariant}
+                label={allButtonLabel}
+                onclick={handleFilterAll}>
+            </lightning-button>
+        </div>
+
+        <!-- 🔷 Data Table -->
+        <lightning-datatable
+            key-field="Id"
+            data={visibleData}
+            columns={columns}
+            hide-checkbox-column>
+        </lightning-datatable>
+
+        <!-- 🔷 Pagination -->
+        <div class="slds-m-top_medium slds-align_absolute-center">
+
+            <lightning-button 
+                label="Previous" 
+                onclick={handlePrevious} 
+                disabled={disablePrevious}>
+            </lightning-button>
+
+            <span class="slds-m-horizontal_small">
+                Page {currentPage} of {totalPages}
+            </span>
+
+            <lightning-button 
+                label="Next" 
+                onclick={handleNext} 
+                disabled={disableNext}>
+            </lightning-button>
+
+        </div>
+
+    </lightning-card>
+</template>
